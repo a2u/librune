@@ -1,0 +1,9 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h:h}"
+mkdir -p .build/Examples
+Tools/build-bridge Tools/BridgeTests.c .build/BridgeTests
+.build/BridgeTests
+swift Tools/Art.swift --samples
+swift test --disable-automatic-resolution >.build/tests.log 2>&1 || { grep -E 'error:|failed|unexpected|Fatal' .build/tests.log|head -18|cut -c1-220; exit 1; }
+tail -6 .build/tests.log

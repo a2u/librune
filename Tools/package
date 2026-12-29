@@ -1,0 +1,53 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h:h}"
+cfg="${1:-release}"
+swift build --disable-automatic-resolution -c "$cfg" > .build/log 2>&1 || { grep -E '^/.*error:|^error:' .build/log | sort -u|head -18; exit 1; }
+bin="$(swift build -c "$cfg" --show-bin-path)/Librune"
+app="$PWD/build/Librune.app"
+info="$app/Contents"
+rm -rf "$app"
+mkdir -p "$info/MacOS" "$info/Resources/Boko"
+cp "$bin" "$info/MacOS/Librune"
+cp .build/engine/boko "$info/MacOS/"
+cp .build/engine/{source.tar.gz,LICENSE,STIX-LICENSE.txt} "$info/Resources/Boko/"
+cp .build/checkouts/ZIPFoundation/LICENSE "$info/Resources/ZIPFoundation-LICENSE.txt"
+cp Tools/boko.sh "$info/Resources/Boko/build.sh"
+cp Art/Nuit.png "$info/Resources/nuit-sky.png"
+cp THIRD_PARTY.md "$info/Resources/Third-party.txt"
+Tools/build-bridge Tools/Bridge.c "$info/MacOS/KindleLink"
+swift Tools/Art.swift
+swift Tools/Brand.swift
+cp build/Librune-Brand/Librune-on-{dark,light}.png "$info/Resources/"
+mkdir -p .build/Icon.iconset
+for size in 16 32 128 256 512; do
+  sips -z "$size" "$size" .build/icon.png --out ".build/Icon.iconset/icon_${size}x${size}.png" >/dev/null
+  sips -z $((size*2)) $((size*2)) .build/icon.png --out ".build/Icon.iconset/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns .build/Icon.iconset -o "$info/Resources/Icon.icns"
+cat > "$info/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Librune</string>
+<key>CFBundleDisplayName</key><string>Librune</string>
+<key>CFBundleExecutable</key><string>Librune</string>
+<key>CFBundleIdentifier</key><string>app.papyro.native.mac</string>
+<key>CFBundleIconFile</key><string>Icon</string>
+<key>CFBundleShortVersionString</key><string>0.1.19</string>
+<key>CFBundleVersion</key><string>20</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.books</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>de</string><string>fr</string><string>ru</string><string>uk</string></array>
+<key>NSRemovableVolumesUsageDescription</key><string>Copy books to your Kindle and import highlights.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Import copies of books you choose.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Import copies of books you choose.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Import copies of books you choose.</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+</dict></plist>
+PLIST
+for exe in "$info/MacOS/"{boko,KindleLink}; do codesign -fs - "$exe"; done
+codesign -fs - "$app"
+codesign --verify --deep --strict "$app"

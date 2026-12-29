@@ -1,0 +1,6 @@
+#!/bin/zsh
+set -eu
+mtp="$(brew --prefix libmtp)"
+usb="$(brew --prefix libusb)"
+clang -O2 -Wall -Wextra -I"$mtp/include" -L"$mtp/lib" \
+  -I"$usb/include/libusb-1.0" -L"$usb/lib" "$1" -lmtp -lusb-1.0 -o "$2"

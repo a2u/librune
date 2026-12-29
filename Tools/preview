@@ -1,0 +1,13 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h:h}"
+tmp=$(mktemp -d /tmp/librune.XXXXXXXX)
+trap 'rm -rf "$tmp"' EXIT
+out="$PWD/.build/LibruneShots"
+mkdir -p "$out" .build/Examples
+swift Tools/Art.swift --samples
+ditto "build/Librune.app" "$tmp/QA.app"
+plutil -replace CFBundleIdentifier -string app.librune.snapshot "$tmp/QA.app/Contents/Info.plist"
+codesign -fs - "$tmp/QA.app"
+LIBRUNE_SAMPLES="$PWD/.build/Examples" LIBRUNE_OUTPUT="$out" "$tmp/QA.app/Contents/MacOS/Librune" --gallery -papyroLocale "${1:-en}" -AppleLanguages "(${1:-en})"
+for f in "$out"/*.png; do sips -Z 1100 "$f" --out "$f" >/dev/null; done

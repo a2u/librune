@@ -1,0 +1,5 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h:h}"
+swift build --disable-automatic-resolution >.build/log 2>&1 || { grep -E '^/.*error:|^error:' .build/log | sort -u|head -18; exit 1; }
+tail -2 .build/log
