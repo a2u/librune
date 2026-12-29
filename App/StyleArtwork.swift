@@ -107,7 +107,8 @@ struct Panorama: View {
                         .init(color: paper.opacity(wash ? 0.91 : 0.70), location: 1),
                     ], startPoint: .leading, endPoint: .trailing)
             }
-        }.ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
+        }.animation(reduced ? nil : StyleMotion.background, value: look)
+            .ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
@@ -127,8 +128,8 @@ struct Scenery: View {
                             insertion: .modifier(
                                 active: SceneReveal(style: style, progress: 0),
                                 identity: SceneReveal(style: style, progress: 1)),
-                            removal: .opacity.animation(.linear(duration: 0.1).delay(0.35))))
-        }.animation(reduced ? nil : .easeInOut(duration: 0.45), value: style)
+                            removal: .opacity.animation(.linear(duration: 0.1).delay(StyleMotion.duration - 0.1))))
+        }.animation(reduced ? nil : StyleMotion.background, value: style)
     }
 }
 
@@ -578,6 +579,8 @@ private struct Illustration {
 // sky between them changes width as the window is resized.
 struct NuitLayout {
     static let height: CGFloat = 230
+    // The crescent ends 43 units into the fixed left slice. Leave room for its glow.
+    static let logoOffset = height * 0.36
     static let fade: [Gradient.Stop] = [
         .init(color: .clear, location: 0),
         .init(color: .white.opacity(0.24), location: 0.10),

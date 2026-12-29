@@ -1,22 +1,31 @@
 # Librune demo library
 
-The English and Russian screenshots in `Website/assets` use the same English editions from [Standard Ebooks](https://standardebooks.org/). The reading notes and device state are examples. The site serves local screenshots and only contacts the publisher if a visitor follows a source link.
+Both website languages use English titles. Each theme has four screenshots per language in `Website/assets`. The library, book details, Kindle queue and notebook should refer to the same collection within a theme. The device state and reading notes are examples.
 
-Standard Ebooks contributors release their work under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each edition describes the separate status of its source artwork. The project assesses that artwork for the US. For Germany, the artists below also fall outside the ordinary term under [UrhG § 64](https://www.gesetze-im-internet.de/urhg/__64.html) and [§ 69](https://www.gesetze-im-internet.de/urhg/__69.html). See [§ 68](https://www.gesetze-im-internet.de/urhg/__68.html) on reproductions of public domain visual works.
+## Pines
 
-The table follows the library order. The hashes identify the original JPEGs before the app rendered thumbnails. When changing a cover, check its current colophon and rights statement and update the credits in `Website/index.html`.
+The 12 original covers pair vintage poster lettering with scenes from classic detective fiction. The titles and authors appear in display order in `.pines-credits` in `Website/index.html`. The library opens on Arthur Conan Doyle’s *The Hound of the Baskervilles*. The sample Kindle shows *Murder on the Orient Express* and a queued copy of *The Moonstone*.
 
-| Edition | Painter and year of death | Sources | Original SHA-256 |
-| --- | --- | --- | --- |
-| [To the Lighthouse](https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse) | [Georges Seurat](https://en.wikipedia.org/wiki/Georges_Seurat) (1891) | [Art](https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse/text/colophon) · [Rights](https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse/downloads/cover.jpg) | `cf1a7ad760d2a9926a94a7c866520bcbffe313817774ddeb46b5b651b6ddbeba` |
-| [Frankenstein](https://standardebooks.org/ebooks/mary-shelley/frankenstein) | [Giuseppe Arcimboldo](https://en.wikipedia.org/wiki/Giuseppe_Arcimboldo) (1593) | [Art](https://standardebooks.org/ebooks/mary-shelley/frankenstein/text/colophon) · [Rights](https://standardebooks.org/ebooks/mary-shelley/frankenstein/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/mary-shelley/frankenstein/downloads/cover.jpg) | `8971bc43f51e684c3a6b1f3d5ced90647d7535bd90f31b2b55614773a570d66e` |
-| [White Fang](https://standardebooks.org/ebooks/jack-london/white-fang) | [Alfred Kowalski](https://en.wikipedia.org/wiki/Alfred_Kowalski) (1915) | [Art](https://standardebooks.org/ebooks/jack-london/white-fang/text/colophon) · [Rights](https://standardebooks.org/ebooks/jack-london/white-fang/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/jack-london/white-fang/downloads/cover.jpg) | `26c4819f056d433d809b708d9df25fd6c2733fe0e53c9556c024a9c9d5ccfb63` |
-| [Emma](https://standardebooks.org/ebooks/jane-austen/emma) | [Frederick Goodall](https://en.wikipedia.org/wiki/Frederick_Goodall) (1904) | [Art](https://standardebooks.org/ebooks/jane-austen/emma/text/colophon) · [Rights](https://standardebooks.org/ebooks/jane-austen/emma/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/jane-austen/emma/downloads/cover.jpg) | `70106c31c09413f272f8b6cdaf2d9fc8b6dc10e442e2fae98e8d9b5ea28f8504` |
-| [Ulysses](https://standardebooks.org/ebooks/james-joyce/ulysses) | [Maurice Denis](https://en.wikipedia.org/wiki/Maurice_Denis) (1943) | [Art](https://standardebooks.org/ebooks/james-joyce/ulysses/text/colophon) · [Rights](https://standardebooks.org/ebooks/james-joyce/ulysses/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/james-joyce/ulysses/downloads/cover.jpg) | `0ca5950b6969e3e7c8c9c6a0cdec144927b494bf6ed6015a1afb386c2eaef4a5` |
-| [Alice’s Adventures in Wonderland](https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel) | [Ivan Ivanovich Shishkin](https://en.wikipedia.org/wiki/Ivan_Shishkin) (1898) | [Art](https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel/text/colophon) · [Rights](https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel/downloads/cover.jpg) | `f8e6f3f1c1fb5730ee89ca177017ede34e3763e504188322638a81ac3cf834dd` |
-| [Treasure Island](https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island) | [N. C. Wyeth](https://en.wikipedia.org/wiki/N._C._Wyeth) (1945) | [Art](https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island/text/colophon) · [Rights](https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island/downloads/cover.jpg) | `8fa74afdd369109828b495f3975087d77ded31c4fc419a362f8f7400920c31ac` |
-| [Short Fiction](https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction) | [Robert Delaunay](https://en.wikipedia.org/wiki/Robert_Delaunay) (1941) | [Art](https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction/text/colophon) · [Rights](https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction/downloads/cover.jpg) | `7ea2d7e739367541d4d75d3641bd44cb558f77ed3e4a943651cfb34e4c3d465d` |
-| [Pride and Prejudice](https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice) | [Edmund Blair Leighton](https://en.wikipedia.org/wiki/Edmund_Blair_Leighton) (1922) | [Art](https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/text/colophon) · [Rights](https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/cover.jpg) | `837aeab46d525a7d02391adc6335dee4e4e014d23502d1c4516f4259dc2d33f8` |
-| [The Invisible Man](https://standardebooks.org/ebooks/h-g-wells/the-invisible-man) | [Paul Gauguin](https://en.wikipedia.org/wiki/Paul_Gauguin) (1903) | [Art](https://standardebooks.org/ebooks/h-g-wells/the-invisible-man/text/colophon) · [Rights](https://standardebooks.org/ebooks/h-g-wells/the-invisible-man/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/h-g-wells/the-invisible-man/downloads/cover.jpg) | `b9afaa33344bf51ff285f94b558db8acae4ed5d688521078a164e183ecdfef42` |
-| [Walden](https://standardebooks.org/ebooks/henry-david-thoreau/walden) | [Ivan Ivanovich Shishkin](https://en.wikipedia.org/wiki/Ivan_Shishkin) (1898) | [Art](https://standardebooks.org/ebooks/henry-david-thoreau/walden/text/colophon) · [Rights](https://standardebooks.org/ebooks/henry-david-thoreau/walden/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/henry-david-thoreau/walden/downloads/cover.jpg) | `d56bfcb5f52be52d494d3f8554d59f9ca0f6519d526807291c1aaee77103c725` |
-| [The Hound of the Baskervilles](https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles) | [Caspar David Friedrich](https://en.wikipedia.org/wiki/Caspar_David_Friedrich) (1840) | [Art](https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles/text/colophon) · [Rights](https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles/text/uncopyright) · [Cover](https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles/downloads/cover.jpg) | `ee131704a727d89a7988ddc65e7bc35760786cd0164e055989126dd3e12ae0e1` |
+## Orbit
+
+The 12 original covers use retro space poster art. The titles and authors appear in display order in `.orbit-credits` in `Website/index.html`. The library opens on Frank Herbert’s *Dune*. The sample Kindle shows *Solaris* and *Blindsight*, with *Foundation* in the queue.
+
+## Ink
+
+Japanese fiction opens with Haruki Murakami’s *Kafka on the Shore*. Each cover uses a silhouette on textured paper. The sample Kindle shows *Snow Country* and *Convenience Store Woman*, with *No Longer Human* in the queue.
+
+## Harvest
+
+The collection opens with Orhan Pamuk’s *My Name Is Red*. Arched windows frame scenes from Turkey, Iran, the Arab world and Africa. The sample Kindle shows *Palace Walk* and *The Conference of the Birds*, with *The Dark Side of Love* in the queue.
+
+## Arcade
+
+The collection opens with Dan Abnett’s *Horus Rising*. Original pixel art evokes fantasy and science fiction games. The sample Kindle shows *World of Warcraft: Arthas* and *Metro 2033*, with *The Last Wish* in the queue.
+
+## Tide
+
+The collection opens with Stephen Hawking’s *A Brief History of Time*. The covers use geometric illustrations inspired by scientific diagrams. The sample Kindle shows *What Is Life?* and *On the Origin of Species*, with *Six Easy Pieces* in the queue.
+
+## Nuit’s Sky
+
+The covers are original designs for this demo, drawn with geometric motifs and typeset titles. The titles and credits are listed in display order in `.nuit-credits` in `Website/index.html`. The sample library contains only metadata, artwork and example notes.

@@ -10,8 +10,15 @@ const content = {
     title:'Librune — библиотека для Mac и Kindle',
     first:'Все книги на Mac.', second:'В один клик на Kindle.',
     lead:'Читайте, собирайте цитаты и отправляйте книги по USB. Librune сам превратит EPUB в KFX или AZW3.',
-    covers:'Обложки книг', creditIntro:'На обложках книг в демо — картины, перешедшие в общественное достояние. Обложки подготовил проект',
-    get:'Исходники на GitHub', show:'Смотреть демо', up:'Наверх',
+    pinesCredits:'Для темы «Сосны» мы собрали 12 классических детективов и нарисовали обложки в стиле старых афиш. Сами книги в приложение не входят.',
+    orbitCredits:'Для темы «Орбита» мы выбрали 12 книг о космосе и нарисовали обложки в стиле ретрофутуристических плакатов. Сами книги в приложение не входят.',
+    inkCredits:'Для «Чернил» мы выбрали 12 книг японских писателей. На каждой обложке есть деталь из книги. Сами книги в приложение не входят.',
+    harvestCredits:'В «Урожае» собраны книги из Турции, Ирана, арабского мира и Африки. Для каждой мы нарисовали обложку в виде арочного окна. Сами книги в приложение не входят.',
+    arcadeCredits:'Для «Аркады» мы нарисовали пиксельные обложки к 12 книгам об играх и игровых мирах. Сами книги в приложение не входят.',
+    tideCredits:'В «Приливе» мы собрали 12 научно-популярных книг и проиллюстрировали их обложки с помощью простых геометрических фигур. Сами книги в приложение не входят.',
+    nuitCredits:'Для темы «Небо Нуит» мы создали серию демонстрационных обложек. Это список книг на скриншотах. Сами книги в приложение не входят.',
+    covers:'Обложки книг',
+    get:'Исходники на GitHub', playSlides:'Запустить показ слайдов', up:'Наверх',
     features:'Возможности',themes:'Оформление',faq:'Вопросы', faqTitle:'Частые вопросы',
     featureTitle:'От первой страницы до последней заметки.',end:'Что почитаем сегодня?',
     labels:['Сосны','Орбита','Чернила','Урожай','Аркада','Прилив','Небо Нуит'],
@@ -39,8 +46,15 @@ const content = {
     title:'Librune — a library for Mac and Kindle',
     first:'Your books on Mac.', second:'One click to Kindle.',
     lead:'Read, collect quotes and send books over USB. Librune converts EPUB to KFX or AZW3 on your Mac.',
-    covers:'Book covers', creditIntro:'The demo library features public domain paintings on covers designed by',
-    get:'Source on GitHub',show:'Watch demo',up:'Back to top',
+    pinesCredits:'The Pines collection pairs 12 classic mysteries with original covers inspired by vintage posters. The books shown here are not included with Librune.',
+    orbitCredits:'The Orbit collection pairs 12 science fiction novels with original covers inspired by retro space posters. The books shown here are not included with Librune.',
+    inkCredits:'Ink features 12 works of Japanese fiction. Each original cover picks out a detail from the story. The books shown here are not included with Librune.',
+    harvestCredits:'Harvest brings together writing from Turkey, Iran, the Arab world and Africa. Each original cover frames a scene in an arched window. The books shown here are not included with Librune.',
+    arcadeCredits:'Arcade pairs 12 books about gaming and imaginary worlds with original pixel art. The books shown here are not included with Librune.',
+    tideCredits:'Tide explores science through 12 books with original covers inspired by scientific diagrams. The books shown here are not included with Librune.',
+    nuitCredits:'The Nuit’s Sky collection features original cover designs created for this demo. The books shown here are not included with Librune.',
+    covers:'Book covers',
+    get:'Source on GitHub',playSlides:'Play slideshow',up:'Back to top',
     features:'Features',themes:'Themes',faq:'FAQ',faqTitle:'Common questions',
     featureTitle:'From the first page to the last note.',end:'What will you read today?',
     labels:['Pines','Orbit','Ink','Harvest','Arcade','Tide','Nuit’s Sky'],
@@ -69,11 +83,12 @@ const content = {
 const read = key => {try{return localStorage.getItem('librune-'+key) ?? localStorage.getItem('listral-'+key)}catch{return null}};
 const save = (key,value) => {try{localStorage.setItem('librune-'+key,value)}catch{}};
 let lang = read('lang')==='ru'?'ru':'en';
-const requested = new URLSearchParams(location.search).get('theme');
+const query = new URLSearchParams(location.search);
+const requested = query.get('theme');
 let theme = [requested,read('theme')].find(value=>themes.includes(value)) ?? 'pines';
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const themeInterval=8000;
-let selected = 0, slide = 0, playing = !reducedMotion.matches, timer;
+let selected = 0, slide = 0, playing = !reducedMotion.matches && query.get('autoplay')!=='0', timer;
 const copy = () => content[lang];
 const asset = (key,style=theme) => 'assets/'+lang+'/'+style+(key==='library'?'':'-'+key)+'.webp';
 const demo = $('#demo');
@@ -189,6 +204,7 @@ function draw(){
 }
 function renderTheme(){
   root.dataset.theme=theme;
+  credits.querySelectorAll('[data-collection]').forEach(list=>list.hidden=list.dataset.collection!==theme);
   $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg');
   swatches.forEach((button,i)=>button.setAttribute('aria-pressed',String(themes[i]===theme)));
   $('#shot').src=asset('library');
@@ -206,11 +222,13 @@ function layout(){
 }
 window.addEventListener('resize',layout);
 nuitSky.addEventListener('load',layout);
+let featureOpen=true;
 function feature(index){
   selected=index;
   all('.feature').forEach((item,i)=>{
-    item.firstElementChild.setAttribute('aria-expanded',String(i===index));
-    item.lastElementChild.hidden=i!==index;
+    const expanded=featureOpen && i===index;
+    item.firstElementChild.setAttribute('aria-expanded',String(expanded));
+    item.lastElementChild.inert=!expanded;
   });
   $('#feature-shot').src=asset(screens[index+1],root.dataset.theme);
   $('#feature-shot').alt=copy().gallery[index+1];
@@ -231,17 +249,20 @@ function translate(){
   $('#feature-list').replaceChildren(...t.parts.map(([label,desc],i)=>{
     const part=document.createElement('div');
     part.className='feature';
-    part.innerHTML='<button aria-controls="part-'+i+'"><span></span>'+arrow+'</button><p id="part-'+i+'"></p>';
+    part.innerHTML='<button aria-controls="part-'+i+'"><span></span>'+arrow+'</button><div class="description" id="part-'+i+'"><div><p></p></div></div>';
     part.querySelector('span').textContent=label;
-    part.lastElementChild.textContent=desc;
-    part.firstElementChild.onclick=()=>feature(i);
+    part.querySelector('p').textContent=desc;
+    part.firstElementChild.onclick=()=>{
+      featureOpen=i!==selected || !featureOpen;
+      feature(i);
+    };
     return part;
   }));
   $('#questions').replaceChildren(...t.questions.map(([title,text])=>{
     const item=document.createElement('details');
-    item.innerHTML='<summary></summary><p></p>';
+    item.innerHTML='<summary></summary><div><p></p></div>';
     item.firstElementChild.textContent=title;
-    item.lastElementChild.textContent=text;
+    item.querySelector('p').textContent=text;
     return item;
   }));
   playback(playing);
@@ -258,7 +279,7 @@ function runDemo(run){
   demoTimer=null;
   progress.classList.remove('run');
   $('#demo-toggle').setAttribute('aria-pressed',String(run));
-  $('#demo-toggle').setAttribute('aria-label',run?copy().pause:copy().show);
+  $('#demo-toggle').setAttribute('aria-label',run?copy().pause:copy().playSlides);
   if(!run)return;
   void progress.offsetWidth;
   progress.classList.add('run');
@@ -294,7 +315,7 @@ all('[data-demo]').forEach(button=>button.onclick=()=>{
   playback(false);
   cancelWave();
   if(root.dataset.theme!==theme)renderTheme();
-  showSlide(button.id==='feature-window'?selected+1:0, button.classList.contains('secondary') && !reducedMotion.matches);
+  showSlide(button.id==='feature-window'?selected+1:0);
   demo.showModal();
 });
 $('#demo-toggle').onclick=()=>{

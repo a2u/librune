@@ -75,7 +75,7 @@ struct KindleQuickAccess: View {
             .accessibilityLabel(L("EPUB format")).accessibilityValue(studio.library.preferred.uppercased())
         }
         .font(.system(size: 13)).lineLimit(1).fixedSize()
-        .background(.regularMaterial, in: shape)
+        .background { StyleMaterial(shape: shape) }
         .overlay(shape.strokeBorder(.primary.opacity(0.12)).allowsHitTesting(false))
     }
 }

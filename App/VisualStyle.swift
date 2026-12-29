@@ -92,6 +92,44 @@ extension EnvironmentValues {
     }
 }
 
+// Keep the background and artwork on the same timeline. The steeper curve
+// shortens the interval when text and paper have similar brightness.
+enum StyleMotion {
+    static let duration = 0.45
+    static let background = Animation.easeInOut(duration: duration)
+    static let controls = Animation.timingCurve(0.85, 0, 0.15, 1, duration: duration)
+}
+
+struct LibraryAppearance: ViewModifier {
+    let style: LibraryStyle
+    @Environment(\.accessibilityReduceMotion) private var reduced
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.libraryStyle, style)
+            .environment(\.colorScheme, style.scheme)
+            .tint(style.accent)
+            .animation(reduced ? nil : StyleMotion.controls, value: style)
+            .preferredColorScheme(style.scheme)
+    }
+}
+
+// AppKit switches materials immediately. Crossfade only the backing layers
+// so the controls keep their focus and selection.
+struct StyleMaterial<Outline: Shape>: View {
+    @Environment(\.colorScheme) private var scheme
+    let shape: Outline
+
+    var body: some View {
+        ZStack {
+            shape.fill(.regularMaterial)
+                .environment(\.colorScheme, scheme)
+                .id(scheme)
+                .transition(.opacity)
+        }
+    }
+}
+
 // Playback is a preview. Only an explicit choice updates the saved preference.
 @MainActor final class AppearanceModel: ObservableObject {
     static let key = "papyroVisualStyle"
@@ -198,7 +236,7 @@ struct StyleDock: View {
                 }
             }
         }.padding(.horizontal, 18).padding(.vertical, 10)
-            .frame(width: 744).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))
+            .frame(width: 744).background { StyleMaterial(shape: RoundedRectangle(cornerRadius: 22)) }
             .shadow(color: .black.opacity(0.16), radius: 10, y: 4)
             .task(id: model.playing && phase == .active) {
                 guard model.playing, phase == .active else { return }

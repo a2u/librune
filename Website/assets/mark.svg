@@ -1,25 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Librune</title>
+  <rect width="512" height="512" rx="114" fill="#0c1230"/>
+  <g transform="translate(52 36) scale(0.84)">
   <defs>
-    <linearGradient id="vellum" x1="20%" y1="0%" x2="65%" y2="100%">
-      <stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#fff1cd"/><stop offset="1" stop-color="#ffab61"/>
-    </linearGradient>
-    <linearGradient id="lining" x1="22%" y1="20%" x2="80%" y2="94%">
-      <stop stop-color="#ffc775"/><stop offset="1" stop-color="#b24a3b"/>
-    </linearGradient>
-    <linearGradient id="air" x1="90%" y1="7%" x2="10%" y2="84%">
-      <stop stop-color="#fff6ec"/><stop offset=".44" stop-color="#ebdafa"/><stop offset="1" stop-color="#9372ef"/>
-    </linearGradient>
-    <linearGradient id="fold" x1="93%" y1="46%" x2="9%" y2="92%">
-      <stop stop-color="#ffedb5"/><stop offset=".56" stop-color="#ffad58"/><stop offset="1" stop-color="#f16a4d"/>
-    </linearGradient>
-    <linearGradient id="star" x1="28%" y1="0%" x2="60%" y2="100%">
-      <stop stop-color="#fff8d7"/><stop offset="1" stop-color="#ffba58"/>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="95%" y2="100%">
+      <stop stop-color="#ffe191"/>
+      <stop offset=".48" stop-color="#ffce63"/>
+      <stop offset="1" stop-color="#f6b94a"/>
     </linearGradient>
   </defs>
-  <path fill="url(#lining)" d="M25 168 Q43 80 119 66 L183 72 165 150 Q99 134 25 168Z"/>
-  <path fill="url(#vellum)" d="M45 115 C82 50 157 45 255 24 L191 353 Q179 402 91 426 L53 451 C98 403 99 323 116 214 L128 128 Q134 79 45 115Z"/>
-  <path fill="url(#air)" d="M129 436 Q205 337 252 278 Q301 214 447 185 C417 314 359 363 273 391Z"/>
-  <path fill="url(#fold)" d="M40 464 C141 363 200 351 298 346 Q409 343 493 279 C468 391 416 451 301 440 Q160 419 40 464Z"/>
-  <path fill="url(#star)" d="M369 10 C376 60 391 77 439 88 C389 96 375 116 363 164 C357 116 340 99 293 89 C341 81 359 60 369 10Z"/>
+  <g fill="url(#gold)">
+    <path d="M32 274 198 74H344L408 114 451 129Q485 140 501 192Q481 177 455 177H386L326 234V376Q309 359 284 359C240 359 153 395 101 439L132 352C209 298 285 249 302 220L10 383 76 276 225 186H322L387 126 340 99Q330 93 323 97Z"/>
+    <path d="M330 116 349 135 330 154 311 135Z"/>
+  </g>
+</g>
 </svg>

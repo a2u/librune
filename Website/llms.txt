@@ -1,0 +1,16 @@
+# Librune
+
+> Librune is a native macOS ebook library and reader for Apple silicon Macs. It converts DRM-free EPUB books to KFX or AZW3 locally and transfers them to a Kindle over USB.
+
+The app works offline for reading, notes, conversion, and USB transfers. It uses the bundled boko converter. Calibre and Kindle Previewer are not required. Online catalogs and metadata lookup use the network.
+
+## Guides
+
+- [Librune overview](index.md): Supported formats, system requirements, privacy, and Kindle setup.
+- [Librune vs. Calibre](calibre-alternative/index.md): Choosing an ebook manager for Mac and Kindle, including KFX conversion and library migration.
+- [Build from source](https://raw.githubusercontent.com/a2u/librune/main/README.md): macOS build commands, dependencies, tests, and current limitations.
+
+## Optional
+
+- [Source repository](https://github.com/a2u/librune): SwiftUI app, tests, build scripts, and website.
+- [Third-party notices](https://raw.githubusercontent.com/a2u/librune/main/THIRD_PARTY.md): Converter revision, licenses, and USB libraries.

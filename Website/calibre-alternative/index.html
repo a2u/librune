@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="pines">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d211d">
+  <title>Librune vs. Calibre — A Calibre alternative for Mac and Kindle</title>
+  <meta name="description" content="Compare Librune and Calibre for managing ebooks on a Mac. Learn how to convert EPUB to KFX or AZW3, send books over USB, and try Librune alongside Calibre.">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="describedby" type="text/plain" href="../llms.txt">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <main>
+    <article>
+      <div class="hero">
+        <div class="sky" aria-hidden="true"><canvas id="art"></canvas><div class="grain"></div></div>
+        <header class="wrap">
+          <a class="logo" href="../" aria-label="Librune home"></a>
+          <a class="back" href="../"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to Librune</a>
+        </header>
+        <h1>Librune vs. Calibre<br><em>for Mac and Kindle</em></h1>
+      </div>
+
+      <div class="wrap guide">
+        <p class="lead">Librune is a Calibre alternative for readers who organize books on a Mac and send EPUBs to a Kindle over USB. Calibre is a better fit if you use several kinds of e‑reader, edit the contents of ebooks, or share your library through a browser.</p>
+
+        <section>
+          <h2 class="label" id="differences"><i></i>Key differences</h2>
+          <table aria-labelledby="differences">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Librune</th><th scope="col">Calibre</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Desktop platforms</th>
+                <td>Apple silicon Macs running macOS 14 or later</td>
+                <td><a href="https://calibre-ebook.com/download">macOS, Windows, Linux</a></td>
+              </tr>
+              <tr>
+                <th scope="row">USB transfers</th>
+                <td>Kindle, with a queue and optional automatic sending on reconnect</td>
+                <td>Kindle and <a href="https://manual.calibre-ebook.com/faq.html">other supported readers</a></td>
+              </tr>
+              <tr>
+                <th scope="row">EPUB conversion</th>
+                <td>KFX and AZW3 on your Mac using the bundled boko converter</td>
+                <td>Built-in AZW3 and many other formats, with more available through plugins</td>
+              </tr>
+              <tr>
+                <th scope="row">KFX workflow</th>
+                <td>Choose KFX and send. No Calibre or Kindle Previewer installation required.</td>
+                <td>The <a href="https://www.mobileread.com/forums/showthread.php?t=272407">KFX Output plugin</a> uses Kindle Previewer to convert EPUBs.</td>
+              </tr>
+              <tr>
+                <th scope="row">Editing</th>
+                <td>Library metadata, tags, and covers</td>
+                <td>Library metadata and an <a href="https://manual.calibre-ebook.com/edit.html">editor for EPUB and AZW3 content</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Library access</th>
+                <td>Local Mac library and ZIP backups</td>
+                <td>Desktop library with an optional <a href="https://manual.calibre-ebook.com/server.html">Content server</a> for browser access</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="transfer">
+          <div>
+            <h2>Can I send an EPUB to a Kindle without Calibre?</h2>
+            <p>Yes. Import a DRM-free EPUB into Librune, connect your Kindle over USB, and confirm pairing. Choose KFX or AZW3 and click <strong>Send to Kindle</strong>. Librune converts a temporary copy on your Mac and keeps the original EPUB.</p>
+            <p>New libraries default to KFX. Queued books use the format selected at transfer time. Kindle models that use MTP require libmtp and libusb.</p>
+          </div>
+          <a class="preview" href="../assets/en/pines-kindle.webp">
+            <img src="../assets/en/pines-kindle.webp" width="2060" height="1341" alt="View Librune’s Kindle tab with the format selector and send queue at full size" loading="lazy">
+          </a>
+        </section>
+
+        <section class="migration">
+          <h2>Can I try Librune alongside Calibre?</h2>
+          <p>Yes. Select a few DRM-free EPUBs in Calibre, use <a href="https://manual.calibre-ebook.com/gui.html#save-to-disk">Save to disk</a>, then drag the exported files into Librune. Librune imports copies. Your Calibre database, custom columns, and reading history stay in Calibre.</p>
+          <p>If another app is using your Kindle’s MTP connection, close it before connecting from Librune.</p>
+          <a class="primary" href="https://github.com/a2u/librune#build-from-source">Build Librune from source <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <a class="logo" href="../" aria-label="Librune home"></a>
+    <a href="index.md" type="text/markdown">Markdown</a>
+    <a href="../llms.txt" type="text/plain">llms.txt</a>
+    <a href="../">Back to Librune</a>
+  </footer>
+  <script type="module">
+    import {scene} from '../scenery.js';
+    const art = document.getElementById('art');
+    new ResizeObserver(() => scene(art, 'pines')).observe(art);
+  </script>
+</body>
+</html>

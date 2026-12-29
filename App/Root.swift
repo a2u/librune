@@ -62,8 +62,7 @@ struct LibruneMain: App {
             }
             .environmentObject(studio)
             .environmentObject(appearance)
-            .environment(\.libraryStyle, appearance.visible)
-            .preferredColorScheme(appearance.visible.scheme)
+            .modifier(LibraryAppearance(style: appearance.visible))
             .onChange(of: studio.reader?.id) { if studio.reader != nil { appearance.close() } }
             .environment(\.locale, Locale(identifier: language.isEmpty ? "en" : language))
             .task(id: studio.library.folders) {
@@ -72,7 +71,6 @@ struct LibruneMain: App {
             }
             .id(language)
             .frame(minWidth: 940, minHeight: 650)
-            .tint(appearance.visible.accent)
             .alert(
                 L("Librune"),
                 isPresented: Binding(
@@ -412,6 +410,7 @@ struct Dashboard: View {
                 let layout = PanoramaLayout(width: area.size.width)
                 HStack(spacing: 12) {
                     LibruneBrand(height: 38).frame(width: 176, alignment: .leading)
+                        .offset(x: look == .nuit ? NuitLayout.logoOffset : 0)
                     Spacer(minLength: 0)
                     HStack(spacing: 2) {
                         ForEach(Desk.allCases, id: \.self) { page in
@@ -442,7 +441,7 @@ struct Dashboard: View {
                                 .accessibilityValue(page == .kindle ? studio.kindleStatusDescription : "")
                         }
                     }.padding(4).background(look == .ink ? Color.white.opacity(0.85) : .clear, in: look.controlShape)
-                        .background(.regularMaterial, in: look.controlShape).overlay(
+                        .background { StyleMaterial(shape: look.controlShape) }.overlay(
                             RoundedRectangle(cornerRadius: min(look.radius + 4, 21), style: .circular).strokeBorder(
                                 .primary.opacity(0.15))
                         )

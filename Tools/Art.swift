@@ -20,17 +20,17 @@ if !CommandLine.arguments.contains("--samples") {
     let name = NSImage(contentsOfFile: "Art/Librune.svg")!
     draw(1024, 1024, ".build/icon.png") {
         let tile = NSBezierPath(roundedRect: NSRect(x: 86, y: 86, width: 852, height: 852), xRadius: 196, yRadius: 196)
-        NSGradient(colors: [color(0x101139), color(0x312779), color(0x7955f1)])!.draw(in: tile, angle: 120)
-        color(0x9176fa).withAlphaComponent(0.55).setStroke()
+        NSGradient(colors: [color(0x02051b), color(0x0c1230), color(0x27355a)])!.draw(in: tile, angle: 120)
+        color(0x62759a).withAlphaComponent(0.55).setStroke()
         tile.lineWidth = 5
         tile.stroke()
         NSGraphicsContext.saveGraphicsState()
         let shadow = NSShadow()
         shadow.shadowOffset = .init(width: 0, height: -20)
         shadow.shadowBlurRadius = 30
-        shadow.shadowColor = color(0x110b2b).withAlphaComponent(0.5)
+        shadow.shadowColor = color(0x000314).withAlphaComponent(0.5)
         shadow.set()
-        mark.draw(in: NSRect(x: 178, y: 156, width: 674, height: 674))
+        mark.draw(in: NSRect(x: 185, y: 153, width: 692, height: 692))
         NSGraphicsContext.restoreGraphicsState()
     }
     draw(1024, 1024, ".build/Mark.png") { mark.draw(in: NSRect(x: 0, y: 0, width: 1024, height: 1024)) }

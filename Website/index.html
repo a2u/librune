@@ -7,6 +7,8 @@
   <meta name="description" content="Read, collect quotes and send books over USB. Librune converts EPUB to KFX or AZW3 on your Mac.">
   <title>Librune — a library for Mac and Kindle</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="describedby" type="text/plain" href="llms.txt">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="site.js"></script>
 </head>
@@ -44,10 +46,7 @@
       <div class="intro">
         <h1><span data-t="first">Your books on Mac.</span><br><em data-t="second">One click to Kindle.</em></h1>
         <p data-t="lead">Read, collect quotes and send books over USB. Librune converts EPUB to KFX or AZW3 on your Mac.</p>
-        <div class="actions">
-          <a class="primary" href="https://github.com/a2u/librune" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg><span data-t="get">Source on GitHub</span></a>
-          <button class="secondary" data-demo><svg><use href="#play"/></svg><span data-t="show">Watch demo</span></button>
-        </div>
+        <a class="primary" href="https://github.com/a2u/librune" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg><span data-t="get">Source on GitHub</span></a>
       </div>
       <div id="themes" class="chooser">
         <div id="options" role="group"></div>
@@ -84,9 +83,10 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">
+  <footer class="wrap landing-footer">
     <a class="logo" href="#home" aria-label="Librune"></a>
     <span>© 2026 Librune</span>
+    <a class="comparison-link" lang="en" hreflang="en" href="calibre-alternative/">Calibre alternative</a>
     <button id="show-credits" data-t="covers" aria-haspopup="dialog" aria-controls="credits">Book covers</button>
     <a href="#home"><span data-t="up">Back to top</span><svg><use href="#icon-next"/></svg></a>
   </footer>
@@ -95,57 +95,125 @@
       <h3 id="credits-title" data-t="covers">Book covers</h3>
       <button class="round" aria-label="Close" autofocus><svg><use href="#close"/></svg></button>
     </form>
-    <p><span data-t="creditIntro"></span> <a href="https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse/text/uncopyright">Standard Ebooks</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0</a></p>
-    <ul lang="en">
-      <li>
-        <a href="https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse">To the Lighthouse</a> · Virginia Woolf
-        <a href="https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse/text/colophon">Seascape at Port-en-Bessin · Georges Seurat</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/mary-shelley/frankenstein">Frankenstein</a> · Mary Shelley
-        <a href="https://standardebooks.org/ebooks/mary-shelley/frankenstein/text/colophon">Portrait of Adam · Giuseppe Arcimboldo</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/jack-london/white-fang">White Fang</a> · Jack London
-        <a href="https://standardebooks.org/ebooks/jack-london/white-fang/text/colophon">The Lone Wolf (A Winternight in Lithuania) · Alfred Kowalski</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/jane-austen/emma">Emma</a> · Jane Austen
-        <a href="https://standardebooks.org/ebooks/jane-austen/emma/text/colophon">Rica · Frederick Goodall</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/james-joyce/ulysses">Ulysses</a> · James Joyce
-        <a href="https://standardebooks.org/ebooks/james-joyce/ulysses/text/colophon">Ulysses with Calypso · Maurice Denis</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel">Alice’s Adventures in Wonderland</a> · Lewis Carroll
-        <a href="https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel/text/colophon">Amanita · Ivan Ivanovich Shishkin</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island">Treasure Island</a> · Robert Louis Stevenson
-        <a href="https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island/text/colophon">One More Step, Mr. Hands · N. C. Wyeth</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction">Short Fiction</a> · Edgar Allan Poe
-        <a href="https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction/text/colophon">Saint-Séverin · Robert Delaunay</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice">Pride and Prejudice</a> · Jane Austen
-        <a href="https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/text/colophon">A Wet Sunday Morning · Edmund Blair Leighton</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/h-g-wells/the-invisible-man">The Invisible Man</a> · H. G. Wells
-        <a href="https://standardebooks.org/ebooks/h-g-wells/the-invisible-man/text/colophon">Village in the Snow · Paul Gauguin</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/henry-david-thoreau/walden">Walden</a> · Henry David Thoreau
-        <a href="https://standardebooks.org/ebooks/henry-david-thoreau/walden/text/colophon">Mill in the Forest · Ivan Ivanovich Shishkin</a>
-      </li>
-      <li>
-        <a href="https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles">The Hound of the Baskervilles</a> · Arthur Conan Doyle
-        <a href="https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles/text/colophon">Riesengebirgslandschaft mit aufsteigendem Nebel · Caspar David Friedrich</a>
-      </li>
-    </ul>
+    <div class="pines-credits" data-collection="pines">
+      <p data-t="pinesCredits"></p>
+      <ul lang="en">
+        <li><strong>The Hound of the Baskervilles</strong> · Arthur Conan Doyle</li>
+        <li><strong>Murder on the Orient Express</strong> · Agatha Christie</li>
+        <li><strong>The Murders in the Rue Morgue</strong> · Edgar Allan Poe</li>
+        <li><strong>The Moonstone</strong> · Wilkie Collins</li>
+        <li><strong>The Maltese Falcon</strong> · Dashiell Hammett</li>
+        <li><strong>The Innocence of Father Brown</strong> · G. K. Chesterton</li>
+        <li><strong>And Then There Were None</strong> · Agatha Christie</li>
+        <li><strong>A Study in Scarlet</strong> · Arthur Conan Doyle</li>
+        <li><strong>The Woman in White</strong> · Wilkie Collins</li>
+        <li><strong>The Big Sleep</strong> · Raymond Chandler</li>
+        <li><strong>The Mystery of the Yellow Room</strong> · Gaston Leroux</li>
+        <li><strong>The Murder of Roger Ackroyd</strong> · Agatha Christie</li>
+      </ul>
+    </div>
+    <div class="orbit-credits" data-collection="orbit" hidden>
+      <p data-t="orbitCredits"></p>
+      <ul lang="en">
+        <li><strong>Dune</strong> · Frank Herbert</li>
+        <li><strong>Solaris</strong> · Stanisław Lem</li>
+        <li><strong>2001: A Space Odyssey</strong> · Arthur C. Clarke</li>
+        <li><strong>Foundation</strong> · Isaac Asimov</li>
+        <li><strong>The Martian</strong> · Andy Weir</li>
+        <li><strong>Rendezvous with Rama</strong> · Arthur C. Clarke</li>
+        <li><strong>The Left Hand of Darkness</strong> · Ursula K. Le Guin</li>
+        <li><strong>Leviathan Wakes</strong> · James S. A. Corey</li>
+        <li><strong>Blindsight</strong> · Peter Watts</li>
+        <li><strong>The Three-Body Problem</strong> · Liu Cixin</li>
+        <li><strong>Project Hail Mary</strong> · Andy Weir</li>
+        <li><strong>The Hitchhiker’s Guide to the Galaxy</strong> · Douglas Adams</li>
+      </ul>
+    </div>
+    <div class="ink-credits" data-collection="ink" hidden>
+      <p data-t="inkCredits"></p>
+      <ul lang="en">
+        <li><strong>Kafka on the Shore</strong> · Haruki Murakami</li>
+        <li><strong>Snow Country</strong> · Yasunari Kawabata</li>
+        <li><strong>The Memory Police</strong> · Yōko Ogawa</li>
+        <li><strong>No Longer Human</strong> · Osamu Dazai</li>
+        <li><strong>Kitchen</strong> · Banana Yoshimoto</li>
+        <li><strong>Norwegian Wood</strong> · Haruki Murakami</li>
+        <li><strong>The Woman in the Dunes</strong> · Kōbō Abe</li>
+        <li><strong>The Sailor Who Fell from Grace with the Sea</strong> · Yukio Mishima</li>
+        <li><strong>Convenience Store Woman</strong> · Sayaka Murata</li>
+        <li><strong>Before the Coffee Gets Cold</strong> · Toshikazu Kawaguchi</li>
+        <li><strong>Rashōmon and Seventeen Other Stories</strong> · Ryūnosuke Akutagawa</li>
+        <li><strong>The Housekeeper and the Professor</strong> · Yōko Ogawa</li>
+      </ul>
+    </div>
+    <div class="harvest-credits" data-collection="harvest" hidden>
+      <p data-t="harvestCredits"></p>
+      <ul lang="en">
+        <li><strong>My Name Is Red</strong> · Orhan Pamuk</li>
+        <li><strong>Palace Walk</strong> · Naguib Mahfouz</li>
+        <li><strong>The Blind Owl</strong> · Sadegh Hedayat</li>
+        <li><strong>The Dark Side of Love</strong> · Rafik Schami</li>
+        <li><strong>Season of Migration to the North</strong> · Tayeb Salih</li>
+        <li><strong>Cities of Salt</strong> · Abdelrahman Munif</li>
+        <li><strong>The Yacoubian Building</strong> · Alaa Al Aswany</li>
+        <li><strong>The Forty Rules of Love</strong> · Elif Shafak</li>
+        <li><strong>The Conference of the Birds</strong> · Farid ud-Din Attar</li>
+        <li><strong>The Bleeding of the Stone</strong> · Ibrahim al-Koni</li>
+        <li><strong>The Map of Salt and Stars</strong> · Zeyn Joukhadar</li>
+        <li><strong>Things Fall Apart</strong> · Chinua Achebe</li>
+      </ul>
+    </div>
+    <div class="arcade-credits" data-collection="arcade" hidden>
+      <p data-t="arcadeCredits"></p>
+      <ul lang="en">
+        <li><strong>Horus Rising</strong> · Dan Abnett</li>
+        <li><strong>World of Warcraft: Arthas</strong> · Christie Golden</li>
+        <li><strong>Ready Player One</strong> · Ernest Cline</li>
+        <li><strong>The Last Wish</strong> · Andrzej Sapkowski</li>
+        <li><strong>Dungeon Crawler Carl</strong> · Matt Dinniman</li>
+        <li><strong>Halo: The Fall of Reach</strong> · Eric Nylund</li>
+        <li><strong>Cyberpunk 2077: No Coincidence</strong> · Rafał Kosik</li>
+        <li><strong>Minecraft: The Island</strong> · Max Brooks</li>
+        <li><strong>Metro 2033</strong> · Dmitry Glukhovsky</li>
+        <li><strong>Tomorrow, and Tomorrow, and Tomorrow</strong> · Gabrielle Zevin</li>
+        <li><strong>Neuromancer</strong> · William Gibson</li>
+        <li><strong>The Infinite and the Divine</strong> · Robert Rath</li>
+      </ul>
+    </div>
+    <div class="tide-credits" data-collection="tide" hidden>
+      <p data-t="tideCredits"></p>
+      <ul lang="en">
+        <li><strong>A Brief History of Time</strong> · Stephen Hawking</li>
+        <li><strong>What Is Life?</strong> · Erwin Schrödinger</li>
+        <li><strong>Cosmos</strong> · Carl Sagan</li>
+        <li><strong>Six Easy Pieces</strong> · Richard Feynman</li>
+        <li><strong>The Selfish Gene</strong> · Richard Dawkins</li>
+        <li><strong>A Short History of Nearly Everything</strong> · Bill Bryson</li>
+        <li><strong>The Order of Time</strong> · Carlo Rovelli</li>
+        <li><strong>The Elegant Universe</strong> · Brian Greene</li>
+        <li><strong>On the Origin of Species</strong> · Charles Darwin</li>
+        <li><strong>Silent Spring</strong> · Rachel Carson</li>
+        <li><strong>The Man Who Mistook His Wife for a Hat</strong> · Oliver Sacks</li>
+        <li><strong>The Code Book</strong> · Simon Singh</li>
+      </ul>
+    </div>
+    <div class="nuit-credits" data-collection="nuit" hidden>
+      <p data-t="nuitCredits"></p>
+      <ul lang="en">
+        <li><strong>The Book of the Law</strong> · Aleister Crowley</li>
+        <li><strong>The Egyptian Book of the Dead</strong> · E. A. Wallis Budge (trans.)</li>
+        <li><strong>The Kybalion</strong> · Three Initiates</li>
+        <li><strong>The Pictorial Key to the Tarot</strong> · A. E. Waite</li>
+        <li><strong>The Golden Dawn</strong> · Israel Regardie</li>
+        <li><strong>The Book of Thoth</strong> · Aleister Crowley</li>
+        <li><strong>The Mystical Qabalah</strong> · Dion Fortune</li>
+        <li><strong>The Lesser Key of Solomon</strong> · Anonymous</li>
+        <li><strong>The Book of Pleasure</strong> · Austin Osman Spare</li>
+        <li><strong>The Secret Doctrine</strong> · H. P. Blavatsky</li>
+        <li><strong>Corpus Hermeticum</strong> · Hermes Trismegistus</li>
+        <li><strong>Transcendental Magic</strong> · Éliphas Lévi</li>
+      </ul>
+    </div>
   </dialog>
   <dialog id="demo" aria-labelledby="demo-title">
     <div class="viewer">

@@ -35,9 +35,9 @@ struct SearchBox: View {
             }
         }.font(.system(size: 14))
             .padding(.horizontal, 13).frame(minWidth: 188, idealWidth: 285, maxWidth: maxWidth).frame(height: 37)
-            .background(
-                .regularMaterial, in: RoundedRectangle(cornerRadius: min(look.radius, 12), style: .circular)
-            )
+            .background {
+                StyleMaterial(shape: RoundedRectangle(cornerRadius: min(look.radius, 12), style: .circular))
+            }
             .overlay(
                 RoundedRectangle(cornerRadius: min(look.radius, 12), style: .circular).strokeBorder(
                     active ? look.accent : Color.primary.opacity(0.12), lineWidth: active ? 2 : 1)

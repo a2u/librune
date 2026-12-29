@@ -68,6 +68,9 @@ import XCTest
         let unit = NuitLayout.height / 100
         for width in stride(from: CGFloat(940), through: 2560, by: 10) {
             let art = NuitLayout(width: width / unit)
+            let logoLeft = 30 + NuitLayout.logoOffset
+            XCTAssertGreaterThanOrEqual(logoLeft, 43 * unit + 12)
+            XCTAssertLessThan(logoLeft + 152, width - 206)
             XCTAssertGreaterThan(art.middle * unit, 440)
             XCTAssertEqual(art.edge * unit, 213.9, accuracy: 0.1)
             XCTAssertEqual((2 * art.edge + art.middle) * unit, width, accuracy: 0.01)
